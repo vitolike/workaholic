@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: workaholic-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: workaholic
+      POSTGRES_USER: workaholic
+      POSTGRES_PASSWORD: workaholic123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - workaholic-net
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: workaholic-web
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - postgres
+    environment:
+      - APACHE_RUN_USER=www-data
+      - APACHE_RUN_GROUP=www-data
+      - APACHE_LOG_DIR=/var/log/apache2
+    networks:
+      - workaholic-net
+
+volumes:
+  postgres_data:
+
+networks:
+  workaholic-net:

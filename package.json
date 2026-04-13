@@ -1,0 +1,13 @@
+{
+  "name": "workaholic",
+  "version": "1.0.0",
+  "description": "Workaholic platform",
+  "scripts": {
+    "dev": "tailwindcss -i ./public/css/input.css -o ./public/css/style.css --watch",
+    "build": "tailwindcss -i ./public/css/input.css -o ./public/css/style.css --minify"
+  },
+  "devDependencies": {
+    "flowbite": "^3.0.0",
+    "tailwindcss": "^3.4.1"
+  }
+}
